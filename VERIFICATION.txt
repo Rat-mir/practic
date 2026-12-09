@@ -1,0 +1,4 @@
+PHP 8.4.19 / MySQL 8.4.8 / Laravel 12
+SQLite: 38 tests passed, 382 assertions
+MySQL 8.4 isolated database: 38 tests passed, 382 assertions
+18 API routes verified; Blade view:cache passed.
