@@ -26,6 +26,25 @@
     </header>
 
     <main class="container">
+        @auth('admin')
+            <nav class="menu" aria-label="Разделы админки">
+                <a href="{{ route('admin.dashboard') }}">Главная</a>
+                <a href="{{ route('admin.countries.index') }}">Страны</a>
+                <a href="{{ route('admin.categories.index') }}">Жанры</a>
+                <a href="{{ route('admin.films.index') }}">Фильмы</a>
+                <a href="{{ route('admin.users.index') }}">Пользователи</a>
+                <a href="{{ route('admin.reviews.index') }}">Отзывы</a>
+                <a href="{{ route('admin.ratings.index') }}">Оценки</a>
+            </nav>
+        @endauth
+        @if (session('status'))
+            <div class="notice" role="status">{{ session('status') }}</div>
+        @endif
+        @if ($errors->any())
+            <div class="error" role="alert"><ul>
+                @foreach ($errors->all() as $error) <li>{{ $error }}</li> @endforeach
+            </ul></div>
+        @endif
         @yield('content')
     </main>
 </body>

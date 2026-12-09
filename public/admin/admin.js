@@ -5,3 +5,9 @@ document.querySelector('[data-login-form]')
         button.disabled = true;
         button.textContent = 'Входим…';
     });
+
+document.querySelectorAll('form[data-confirm]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+        if (!window.confirm(form.dataset.confirm)) event.preventDefault();
+    });
+});
